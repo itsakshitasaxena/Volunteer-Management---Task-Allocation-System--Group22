@@ -1,0 +1,33 @@
+package com.example.backend.models;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "users")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class User {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+    
+    @Column(unique = true)
+    private String email;
+    
+    private String password;
+
+    @Enumerated(EnumType.STRING)
+    private Role role;
+
+    // For Volunteers: comma-separated skills
+    private String skills;
+    
+    private Integer hoursWorked = 0;
+    private Integer xp = 0;
+    private Integer level = 1;
+    private String badges; // Comma separated
+}

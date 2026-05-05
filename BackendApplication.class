@@ -1,0 +1,26 @@
+package com.example.backend.models;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "task_applications")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class TaskApplication {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne
+    @JoinColumn(name = "task_id")
+    private Task task;
+
+    @ManyToOne
+    @JoinColumn(name = "volunteer_id")
+    private User volunteer;
+
+    @Enumerated(EnumType.STRING)
+    private ApplicationStatus status; // PENDING, APPROVED, REJECTED, COMPLETED
+}
